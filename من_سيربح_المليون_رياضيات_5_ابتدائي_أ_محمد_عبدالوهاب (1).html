@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من سيربح المليون - رياضيات الصف الخامس الابتدائي | أ. محمد عبدالوهاب</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;900&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #0d1b4a 0%, #03071e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 12px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid #d4af37;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            font-size: 1.35rem;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .badge {
+            background: linear-gradient(45deg, #d4af37, #f9e27d);
+            color: #03071e;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 0.85rem;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: #ffffff;
+            border: 2px solid #86efac;
+            padding: 7px 16px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 12px rgba(22, 163, 74, 0.45);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            box-shadow: 0 0 18px rgba(134, 239, 172, 0.7);
+        }
+
+        /* Author Credits Banner */
+        .author-bar {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.28) 50%, rgba(212, 175, 55, 0.12) 100%);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+            text-align: center;
+            padding: 8px 15px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #fef08a;
+            letter-spacing: 0.2px;
+        }
+
+        .author-bar strong {
+            color: #ffffff;
+            font-weight: 900;
+        }
+
+        /* Main Layout */
+        .game-container {
+            display: flex;
+            flex: 1;
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            gap: 20px;
+        }
+
+        /* Left / Main Stage */
+        .main-stage {
+            flex: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+        }
+
+        /* Lifelines & Timer */
+        .top-controls {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .lifelines {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .lifeline-btn {
+            background: linear-gradient(180deg, #1a3a8a 0%, #0a173d 100%);
+            border: 2px solid #d4af37;
+            color: #ffd700;
+            padding: 10px 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.25s;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+        }
+
+        .lifeline-btn:hover:not(:disabled) {
+            transform: scale(1.06);
+            background: #254eb5;
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.7);
+        }
+
+        .lifeline-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            border-color: #666;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .timer-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #142868, #050b24);
+            border: 4px solid #ffd700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .timer-circle.danger {
+            border-color: #ff3b3b;
+            color: #ff4d4d;
+            animation: pulse 0.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        /* Logo Centerpiece */
+        .center-emblem {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1f429c 0%, #091438 80%);
+            border: 4px solid #d4af37;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.45);
+            margin: 10px 0;
+        }
+
+        .center-emblem span {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #ffd700;
+            line-height: 1.3;
+        }
+
+        /* Question & Answers Box */
+        .qa-wrapper {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        .question-box {
+            background: linear-gradient(180deg, #10255e 0%, #071130 100%);
+            border: 3px solid #d4af37;
+            border-radius: 40px;
+            padding: 22px 30px;
+            text-align: center;
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.7), inset 0 0 15px rgba(212, 175, 55, 0.2);
+            line-height: 1.6;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .answer-btn {
+            background: linear-gradient(180deg, #0f2359 0%, #060f2b 100%);
+            border: 2px solid #d4af37;
+            border-radius: 35px;
+            padding: 14px 24px;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .answer-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #1e429e 0%, #0e2259 100%);
+            border-color: #fff;
+        }
+
+        .answer-btn .letter {
+            color: #ffd700;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .answer-btn.selected {
+            background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+            border-color: #fff;
+        }
+
+        .answer-btn.correct {
+            background: linear-gradient(180deg, #16a34a 0%, #14532d 100%) !important;
+            border-color: #86efac !important;
+        }
+
+        .answer-btn.wrong {
+            background: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%) !important;
+            border-color: #fca5a5 !important;
+        }
+
+        .answer-btn.hidden-opt {
+            visibility: hidden;
+        }
+
+        /* Money Ladder */
+        .money-ladder {
+            flex: 1;
+            min-width: 240px;
+            background: rgba(5, 11, 36, 0.85);
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column-reverse;
+            justify-content: space-between;
+        }
+
+        .ladder-step {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #d4af37;
+        }
+
+        .ladder-step.milestone {
+            color: #ffffff;
+        }
+
+        .ladder-step.active {
+            background: linear-gradient(90deg, #d97706, #f59e0b);
+            color: #03071e;
+            font-weight: 900;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+        }
+
+        .ladder-step.passed {
+            color: #4ade80;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.65);
+            border-top: 2px solid #d4af37;
+            text-align: center;
+            padding: 12px 20px;
+            font-size: 0.95rem;
+            color: #e2e8f0;
+            margin-top: auto;
+        }
+
+        footer span {
+            color: #ffd700;
+            font-weight: 800;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            padding: 20px;
+        }
+
+        .modal-card {
+            background: linear-gradient(180deg, #10255e 0%, #050b24 100%);
+            border: 3px solid #ffd700;
+            border-radius: 20px;
+            padding: 28px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+        }
+
+        .modal-card h2 {
+            color: #ffd700;
+            margin-bottom: 14px;
+            font-size: 1.5rem;
+        }
+
+        .modal-card p {
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .action-btn {
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            color: #03071e;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* Audience Chart */
+        .audience-bars {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            height: 150px;
+            margin: 20px 0;
+            padding-top: 20px;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .bar-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 50px;
+        }
+
+        .bar-fill {
+            width: 34px;
+            background: linear-gradient(180deg, #ffd700, #d97706);
+            border-radius: 6px 6px 0 0;
+            transition: height 0.6s ease;
+        }
+
+        @media (max-width: 850px) {
+            .game-container {
+                flex-direction: column;
+            }
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+            .money-ladder {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+            .ladder-step {
+                font-size: 0.8rem;
+                padding: 4px 8px;
+            }
+            header {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title-group">
+        <h1>🏆 من سيربح المليون في الرياضيات</h1>
+        <span class="badge">الصف الخامس الابتدائي — الترم الأول</span>
+    </div>
+    <button class="download-btn" onclick="downloadGameFile()" title="حفظ نسخة من اللعبة على جهازك">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        تحميل مباشر للعبة
+    </button>
+</header>
+
+<div class="author-bar">
+    إعداد الأستاذ / <strong>محمد عبدالوهاب محمد عمر</strong> — معلم خبير رياضيات بمعهد الغردقة الابتدائي النموذجي
+</div>
+
+<div class="game-container">
+    <div class="main-stage">
+        <div class="top-controls">
+            <div class="lifelines">
+                <button class="lifeline-btn" id="btn-5050" onclick="use5050()">50:50 حذف إجابتين</button>
+                <button class="lifeline-btn" id="btn-audience" onclick="useAudience()">📊 رأي الجمهور</button>
+                <button class="lifeline-btn" id="btn-friend" onclick="useFriend()">📞 اتصال بصديق</button>
+            </div>
+            <div class="timer-circle" id="timer">39</div>
+        </div>
+
+        <div class="center-emblem">
+            <span>تحدي<br>الأذكياء<br>5 ابتدائي</span>
+        </div>
+
+        <div class="qa-wrapper">
+            <div class="question-box" id="question-text">قيمة الرقم 7 في العدد العشري 45.278 هي:</div>
+            <div class="answers-grid" id="answers-container"><button class="answer-btn" id="opt-0"><span class="letter">أ:</span> <span>0.7</span></button><button class="answer-btn" id="opt-1"><span class="letter">ب:</span> <span>0.07</span></button><button class="answer-btn" id="opt-2"><span class="letter">ج:</span> <span>0.007</span></button><button class="answer-btn" id="opt-3"><span class="letter">د:</span> <span>70</span></button></div>
+        </div>
+    </div>
+
+    <div class="money-ladder" id="ladder"><div class="ladder-step active"><span>1</span><span>100 نقطة</span></div><div class="ladder-step"><span>2</span><span>200 نقطة</span></div><div class="ladder-step"><span>3</span><span>300 نقطة</span></div><div class="ladder-step"><span>4</span><span>500 نقطة</span></div><div class="ladder-step milestone"><span>5</span><span>1,000 نقطة</span></div><div class="ladder-step"><span>6</span><span>2,000 نقطة</span></div><div class="ladder-step"><span>7</span><span>4,000 نقطة</span></div><div class="ladder-step"><span>8</span><span>8,000 نقطة</span></div><div class="ladder-step"><span>9</span><span>16,000 نقطة</span></div><div class="ladder-step milestone"><span>10</span><span>32,000 نقطة</span></div><div class="ladder-step"><span>11</span><span>64,000 نقطة</span></div><div class="ladder-step"><span>12</span><span>125,000 نقطة</span></div><div class="ladder-step"><span>13</span><span>250,000 نقطة</span></div><div class="ladder-step"><span>14</span><span>500,000 نقطة</span></div><div class="ladder-step milestone"><span>15</span><span>1,000,000 نقطة</span></div></div>
+</div>
+
+<footer>
+    إعداد وتصميم: <span>الأستاذ محمد عبدالوهاب محمد عمر</span> | معلم خبير رياضيات — معهد الغردقة الابتدائي النموذجي
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-card">
+        <h2 id="modal-title">عنوان</h2>
+        <div id="modal-body"></div>
+        <button class="action-btn" id="modal-btn" onclick="closeModal()">متابعة</button>
+    </div>
+</div>
+
+<script>
+    const prizes = [
+        "100", "200", "300", "500", "1,000",
+        "2,000", "4,000", "8,000", "16,000", "32,000",
+        "64,000", "125,000", "250,000", "500,000", "1,000,000"
+    ];
+
+    const questions = [
+        {
+            q: "قيمة الرقم 7 في العدد العشري 45.278 هي:",
+            options: ["0.7", "0.07", "0.007", "70"],
+            correct: 1
+        },
+        {
+            q: "أي مما يلي يمثل العدد العشري: ثلاثة وعشرون، وخمسة أجزاء من مائة؟",
+            options: ["23.5", "23.05", "23.005", "235.0"],
+            correct: 1
+        },
+        {
+            q: "عند ضرب العدد 3.45 × 100 فإن الناتج يساوي:",
+            options: ["34.5", "345", "0.345", "3,450"],
+            correct: 1
+        },
+        {
+            q: "تقريب العدد 18.647 لأقرب جزء من عشرة هو:",
+            options: ["18.6", "18.7", "18.65", "19"],
+            correct: 0
+        },
+        {
+            q: "العدد الأولي الزوجي الوحيد هو:",
+            options: ["1", "2", "4", "0"],
+            correct: 1
+        },
+        {
+            q: "العامل المشترك الأكبر (ع.م.أ) للعددين 12 و 18 هو:",
+            options: ["3", "6", "36", "2"],
+            correct: 1
+        },
+        {
+            q: "المضاعف المشترك الأصغر (م.م.أ) للعددين 4 و 6 هو:",
+            options: ["2", "24", "12", "10"],
+            correct: 2
+        },
+        {
+            q: "قيمة المتغير x في المعادلة: x + 3.5 = 8.9 هي:",
+            options: ["5.4", "12.4", "4.4", "5.5"],
+            correct: 0
+        },
+        {
+            q: "أي الأعداد التالية يقبل القسمة على 2 و 3 معاً؟",
+            options: ["15", "14", "18", "25"],
+            correct: 2
+        },
+        {
+            q: "ناتج تقدير جمع 4.89 + 5.12 باستخدام التقريب لأقرب عدد صحيح هو:",
+            options: ["9", "10", "11", "8"],
+            correct: 1
+        },
+        {
+            q: "ناتج ضرب: 0.4 × 0.3 يساوي:",
+            options: ["1.2", "0.12", "0.012", "12"],
+            correct: 1
+        },
+        {
+            q: "قيمة التعبير العددي: 20 - 4 × 3 + 2 تساوي:",
+            options: ["50", "10", "6", "14"],
+            correct: 1
+        },
+        {
+            q: "ناتج قسمة: 3.6 ÷ 0.4 يساوي:",
+            options: ["0.9", "9", "90", "0.09"],
+            correct: 1
+        },
+        {
+            q: "إذا كان ثمن 10 أقلام هو 45.5 جنيهاً، فما ثمن القلم الواحد؟",
+            options: ["455 جنيهاً", "4.55 جنيهاً", "0.455 جنيهاً", "45.5 جنيهاً"],
+            correct: 1
+        },
+        {
+            q: "ناتج جمع الكسرين الاعتياديين: 1/3 + 1/6 في أبسط صورة هو:",
+            options: ["2/9", "1/2", "2/6", "3/6"],
+            correct: 1
+        }
+    ];
+
+    let currentIdx = 0;
+    let timeLeft = 45;
+    let timerInterval = null;
+    let locked = false;
+    const letters = ["أ", "ب", "ج", "د"];
+
+    function downloadGameFile() {
+        const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "من_سيربح_المليون_رياضيات_5_ابتدائي_أ_محمد_عبدالوهاب.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    let audioCtx = null;
+    function playTone(freq, type, duration) {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        } catch(e) {}
+    }
+
+    function buildLadder() {
+        const ladderEl = document.getElementById("ladder");
+        ladderEl.innerHTML = "";
+        prizes.forEach((amount, idx) => {
+            const step = document.createElement("div");
+            step.className = "ladder-step";
+            if (idx === 4 || idx === 9 || idx === 14) step.classList.add("milestone");
+            if (idx === currentIdx) step.classList.add("active");
+            if (idx < currentIdx) step.classList.add("passed");
+            step.innerHTML = `<span>${idx + 1}</span><span>${amount} نقطة</span>`;
+            ladderEl.appendChild(step);
+        });
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = 45;
+        const timerEl = document.getElementById("timer");
+        timerEl.textContent = timeLeft;
+        timerEl.classList.remove("danger");
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = timeLeft;
+            if (timeLeft <= 10) {
+                timerEl.classList.add("danger");
+                playTone(600, "sine", 0.08);
+            }
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                endGame(false, "انتهى الوقت المحدد للسؤال!");
+            }
+        }, 1000);
+    }
+
+    function loadQuestion() {
+        locked = false;
+        buildLadder();
+        const qObj = questions[currentIdx];
+        document.getElementById("question-text").textContent = qObj.q;
+
+        const container = document.getElementById("answers-container");
+        container.innerHTML = "";
+
+        qObj.options.forEach((opt, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "answer-btn";
+            btn.id = `opt-${idx}`;
+            btn.innerHTML = `<span class="letter">${letters[idx]}:</span> <span>${opt}</span>`;
+            btn.onclick = () => selectAnswer(idx);
+            container.appendChild(btn);
+        });
+
+        startTimer();
+    }
+
+    function selectAnswer(selectedIdx) {
+        if (locked) return;
+        locked = true;
+        clearInterval(timerInterval);
+
+        const selectedBtn = document.getElementById(`opt-${selectedIdx}`);
+        selectedBtn.classList.add("selected");
+        playTone(440, "triangle", 0.25);
+
+        setTimeout(() => {
+            const correctIdx = questions[currentIdx].correct;
+            const correctBtn = document.getElementById(`opt-${correctIdx}`);
+
+            if (selectedIdx === correctIdx) {
+                selectedBtn.classList.remove("selected");
+                selectedBtn.classList.add("correct");
+                playTone(523.25, "sine", 0.15);
+                setTimeout(() => playTone(659.25, "sine", 0.3), 150);
+
+                setTimeout(() => {
+                    currentIdx++;
+                    if (currentIdx >= questions.length) {
+                        endGame(true, "ألف مبروك! لقد أجبت على جميع الأسئلة وفزت بالمليون!");
+                    } else {
+                        loadQuestion();
+                    }
+                }, 1400);
+            } else {
+                selectedBtn.classList.remove("selected");
+                selectedBtn.classList.add("wrong");
+                correctBtn.classList.add("correct");
+                playTone(180, "sawtooth", 0.5);
+
+                setTimeout(() => {
+                    endGame(false, `إجابة غير صحيحة! الإجابة الصحيحة هي: (${questions[currentIdx].options[correctIdx]})`);
+                }, 1800);
+            }
+        }, 1100);
+    }
+
+    function use5050() {
+        if (locked) return;
+        document.getElementById("btn-5050").disabled = true;
+        playTone(700, "sine", 0.2);
+        const correctIdx = questions[currentIdx].correct;
+        let wrongIndices = [0, 1, 2, 3].filter(i => i !== correctIdx);
+        wrongIndices.sort(() => Math.random() - 0.5);
+        document.getElementById(`opt-${wrongIndices[0]}`).classList.add("hidden-opt");
+        document.getElementById(`opt-${wrongIndices[1]}`).classList.add("hidden-opt");
+    }
+
+    function useAudience() {
+        if (locked) return;
+        document.getElementById("btn-audience").disabled = true;
+        playTone(650, "sine", 0.2);
+        const correctIdx = questions[currentIdx].correct;
+        let percents = [0, 0, 0, 0];
+        let correctShare = Math.floor(Math.random() * 25) + 55;
+        percents[correctIdx] = correctShare;
+        let rem = 100 - correctShare;
+
+        for (let i = 0; i < 4; i++) {
+            if (i !== correctIdx) {
+                let val = (i === 3 || (correctIdx === 3 && i === 2)) ? rem : Math.floor(Math.random() * rem);
+                percents[i] = val;
+                rem -= val;
+            }
+        }
+
+        let barsHtml = `<div class="audience-bars">`;
+        for (let i = 0; i < 4; i++) {
+            barsHtml += `
+                <div class="bar-col">
+                    <span>${percents[i]}%</span>
+                    <div class="bar-fill" style="height: ${percents[i] * 1.2}px;"></div>
+                    <strong>${letters[i]}</strong>
+                </div>
+            `;
+        }
+        barsHtml += `</div>`;
+        showModal("📊 نتيجة تصويت الجمهور", barsHtml, false);
+    }
+
+    function useFriend() {
+        if (locked) return;
+        document.getElementById("btn-friend").disabled = true;
+        playTone(580, "sine", 0.2);
+        const qObj = questions[currentIdx];
+        const correctText = qObj.options[qObj.correct];
+        const msg = `<p>«أهلاً يا صديقي! لقد راجعت هذا الدرس جيداً، وأنا متأكد بنسبة كبيرة أن الإجابة الصحيحة هي: <strong>${letters[qObj.correct]} (${correctText})</strong>»</p>`;
+        showModal("📞 اتصال بصديق متفوق", msg, false);
+    }
+
+    function showModal(title, htmlContent, isGameOver) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-body").innerHTML = htmlContent;
+        const btn = document.getElementById("modal-btn");
+        if (isGameOver) {
+            btn.textContent = "العب مرة أخرى 🔄";
+            btn.onclick = () => location.reload();
+        } else {
+            btn.textContent = "متابعة اللعب";
+            btn.onclick = closeModal;
+        }
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+
+    function endGame(won, message) {
+        clearInterval(timerInterval);
+        let safePrize = "0";
+        if (won) {
+            safePrize = "1,000,000";
+        } else if (currentIdx >= 10) {
+            safePrize = "32,000";
+        } else if (currentIdx >= 5) {
+            safePrize = "1,000";
+        }
+
+        const title = won ? "🎉 بطل الرياضيات!" : "انتهت الجولة";
+        const body = `<p>${message}</p><p style="color:#ffd700; font-size:1.3rem; font-weight:900;">رصيدك النهائي: ${safePrize} نقطة</p>`;
+        showModal(title, body, true);
+    }
+
+    loadQuestion();
+</script>
+
+
+
+</body></html>
